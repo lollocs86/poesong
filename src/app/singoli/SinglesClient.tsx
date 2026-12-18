@@ -14,6 +14,30 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
+const staticSingles: Track[] = [
+  {
+    id: 'd-alarico',
+    title: "D'Alarico",
+    artist: 'Pino Sassano',
+    album: 'Singoli',
+    duration: 240,
+    audioUrl: '/audio/d-alarico.mp3',
+    lyricsUrl: '/lyrics/d-alarico.ttml',
+  },
+  {
+    id: 'a-sandro-e-a-enzo',
+    title: 'A Sandro e a Enzo',
+    artist: 'Pino Sassano',
+    album: 'Singoli',
+    duration: 167,
+    audioUrl: '/audio/a-sandro-e-a-enzo.mp3',
+    lyricsUrl: '/lyrics/a-sandro-e-a-enzo.ttml',
+    coverUrl: '/images/a-sandro-e-a-enzo.jpg',
+  },
+];
+
+const staticSingleIds = new Set(staticSingles.map((t) => t.id));
+
 export function SinglesClient() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [loading, setLoading] = useState(true);
@@ -24,10 +48,13 @@ export function SinglesClient() {
     fetch('/api/tracks')
       .then((r) => r.json())
       .then((all: (Track & { albumId?: string })[]) => {
-        setTracks(all.filter((t) => t.albumId === 'singoli'));
+        setTracks([...all.filter((t) => t.albumId === 'singoli'), ...staticSingles]);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => {
+        setTracks(staticSingles);
+        setLoading(false);
+      });
   }, []);
 
   const { currentTrack, isPlaying, currentTime, duration, volume, isMuted,
@@ -240,7 +267,7 @@ function TrackRow({ track, index, isCurrentTrack, isPlaying, onPlay, playCount }
 
       <div className="flex-1 text-left min-w-0">
         <a
-          href={`/singoli/${track.id}`}
+          href={staticSingleIds.has(track.id) ? `/${track.id}` : `/singoli/${track.id}`}
           onClick={(e) => e.stopPropagation()}
           className={`text-sm font-medium truncate block hover:underline ${isCurrentTrack ? 'text-purple-400' : ''}`}
         >{track.title}</a>
