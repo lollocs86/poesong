@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         destination: 'https://poesong.it/:path*',
         permanent: true,
       },
+      {
+        source: '/neve-nevischia',
+        destination: '/canto-di-natale',
+        permanent: true,
+      },
     ];
   },
 };

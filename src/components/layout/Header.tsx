@@ -8,7 +8,7 @@ const menuItems = [
   { href: '/', label: 'Home' },
   { href: '/gazaladra', label: 'Album' },
   { href: '/singoli', label: 'Singoli' },
-  { href: '/neve-nevischia', label: 'Canto di Natale' },
+  { href: '/canto-di-natale', label: 'Canto di Natale' },
   {
     href: '/lo-spettacolo',
     label: 'Lo spettacolo',
