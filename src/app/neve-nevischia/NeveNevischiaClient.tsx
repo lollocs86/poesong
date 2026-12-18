@@ -20,12 +20,12 @@ export function NeveNevischiaClient() {
                 <a href="/" className="hover:text-white transition-colors">Home</a>
               </li>
               <li>/</li>
-              <li className="text-white">Neve nevischia</li>
+              <li className="text-white">Canto di Natale</li>
             </ol>
           </nav>
 
           <h1 className="text-3xl md:text-5xl font-bold text-white text-center mb-10">
-            Neve nevischia
+            Canto di Natale
           </h1>
 
           <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
