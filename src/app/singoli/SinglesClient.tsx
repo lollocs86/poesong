@@ -69,6 +69,55 @@ export function SinglesClient() {
           <h1 className="text-4xl font-bold text-white mb-2">Singoli</h1>
           <p className="text-white/60 mb-8">{tracks.length} bran{tracks.length === 1 ? 'o' : 'i'}</p>
 
+          <div className="mb-12">
+            <h2 className="text-2xl font-bold text-white text-center mb-6">Neve nevischia</h2>
+
+            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+              <video controls preload="metadata" playsInline className="w-full h-auto">
+                <source src="/videos/neve-nevischia.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div className="mt-8 text-white/85 text-lg leading-relaxed text-center space-y-6 whitespace-pre-line">
+              <p>
+                Neve nevischia a iosa{'\n'}e fischia aria ventosa al far di festa.
+              </p>
+              <p>
+                Babbo Natale mischia nella cesta{'\n'}i doni dei bambini.
+              </p>
+              <p>
+                Di grandi e piccolini alla rinfusa{'\n'}ché tanto ormai lo sa: non è più cosa.
+              </p>
+              <p>
+                Che in fondo è un&apos;illusione.{'\n'}Pura immaginazione per decoro.
+              </p>
+              <p>
+                Che tanto ormai non porta meraviglia{'\n'}neppure chi s&apos;incaglia in un camino.
+              </p>
+              <p>
+                Ci sta un bambino, dico, almeno uno{'\n'}che batta ciglia e l&apos;occhio gli si sgrani?
+              </p>
+              <p>
+                Sì&hellip; C&apos;è qualcuno&hellip; Un bimbo.{'\n'}Fa un cenno con le mani.
+              </p>
+              <p>
+                &ldquo;Mi porti Biancaneve?&rdquo;.{'\n'}&ldquo;Ti porto pure i nani?&hellip;&rdquo;.
+              </p>
+              <p>
+                Ribatte il bimbo in breve:{'\n'}&ldquo;Sìiii&hellip; Belli! Sono strani&rdquo;.
+              </p>
+              <p>
+                Neve nevischia a iosa{'\n'}e fischia aria ventosa al far di festa.
+              </p>
+              <p>
+                Babbo Natale mischia nella cesta{'\n'}i doni dei bambini alla rinfusa.
+              </p>
+              <p>
+                Di grandi e piccolini{'\n'}ché forse la speranza non s&apos;è chiusa.
+              </p>
+            </div>
+          </div>
+
           <div className="bg-gradient-to-b from-gray-900 to-black rounded-2xl overflow-hidden shadow-2xl">
             {/* Player controls */}
             <div className="px-6 py-5 bg-black/30">
